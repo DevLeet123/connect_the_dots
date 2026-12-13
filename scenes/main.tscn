@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c37vhv5aknoor" path="res://scripts/game_board.gd" id="2_board"]
 [ext_resource type="Script" uid="uid://cd6fc3hjownis" path="res://scripts/audio_manager.gd" id="3_audio"]
 [ext_resource type="PackedScene" uid="uid://cjw2dnmp85ew0" path="res://scenes/hud.tscn" id="4_hud"]
-[ext_resource type="PackedScene" path="res://scenes/setup_menu.tscn" id="5_setup"]
+[ext_resource type="PackedScene" uid="uid://d254400vl0ry6" path="res://scenes/setup_menu.tscn" id="5_setup"]
 [ext_resource type="PackedScene" uid="uid://d0inbaaulq74d" path="res://scenes/game_over.tscn" id="6_gameover"]
 
 [sub_resource type="Environment" id="Environment_studio"]

@@ -150,8 +150,8 @@ wss.on("connection", (ws) => {
         removeClientFromRoom(ws);
 
         const playerCount = clampInt(msg.player_count, 2, 4, 2);
-        const boardRows = clampInt(msg.board_rows, 3, 10, 5);
-        const boardCols = clampInt(msg.board_cols, 3, 10, 5);
+        const boardRows = clampInt(msg.board_rows, 3, 50, 5);
+        const boardCols = clampInt(msg.board_cols, 3, 50, 5);
         const aiList = Array.isArray(msg.is_ai_list) ? msg.is_ai_list : [];
         const hostName = String(msg.player_name || "Host").trim().slice(0, 18) || "Host";
 

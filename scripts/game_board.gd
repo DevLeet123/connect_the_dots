@@ -100,8 +100,8 @@ func build_board(rows_dots: int, cols_dots: int = -1) -> void:
 	)
 	_board_width = _cell_spacing * float(box_cols)
 	_board_depth = _cell_spacing * float(box_rows)
-	_dot_radius = clampf(_cell_spacing * 0.145, 0.068, 0.175)
-	_rod_radius = clampf(_cell_spacing * 0.068, 0.034, 0.082)
+	_dot_radius = clampf(_cell_spacing * 0.145, 0.014, 0.175)
+	_rod_radius = clampf(_cell_spacing * 0.068, 0.007, 0.082)
 	rod_elevation = _dot_radius * 0.72
 
 	# Update preview cylinder mesh dimensions
@@ -144,7 +144,7 @@ func _build_guide_grooves(box_rows: int, box_cols: int) -> void:
 	groove_mat.roughness = 0.75
 	groove_mat.metallic = 0.2
 
-	var groove_thick: float = clampf(_cell_spacing * 0.032, 0.018, 0.034)
+	var groove_thick: float = clampf(_cell_spacing * 0.032, 0.004, 0.034)
 	var h_mesh := BoxMesh.new()
 	h_mesh.size = Vector3(_cell_spacing - _dot_radius * 1.4, 0.012, groove_thick)
 	var v_mesh := BoxMesh.new()
@@ -216,7 +216,7 @@ func _build_dots() -> void:
 func _build_edge_hitboxes(box_rows: int, box_cols: int) -> void:
 	var hit_len: float = _cell_spacing * 0.80
 	var hit_thick: float = _cell_spacing * 0.44
-	var hit_height: float = clampf(_cell_spacing * 0.30, 0.22, 0.32)
+	var hit_height: float = clampf(_cell_spacing * 0.30, 0.04, 0.32)
 
 	var h_shape := BoxShape3D.new()
 	h_shape.size = Vector3(hit_len, hit_height, hit_thick)
@@ -306,8 +306,8 @@ func place_box_tile(box_col: int, box_row: int, player_idx: int) -> void:
 
 	var color: Color = GameConfig.PLAYER_COLORS[player_idx]
 	var tile_w: float = _cell_spacing * 0.78
-	var tile_h: float = clampf(_cell_spacing * 0.125, 0.072, 0.145)
-	var cap_h: float = clampf(_cell_spacing * 0.022, 0.014, 0.026)
+	var tile_h: float = clampf(_cell_spacing * 0.125, 0.014, 0.145)
+	var cap_h: float = clampf(_cell_spacing * 0.022, 0.004, 0.026)
 
 	var pivot := Node3D.new()
 	pivot.position = Vector3(center.x, 0.008, center.z)
@@ -353,7 +353,7 @@ func place_box_tile(box_col: int, box_row: int, player_idx: int) -> void:
 	lbl.text = GameConfig.PLAYER_TAGS[player_idx]
 	lbl.font = GameConfig.get_bold_font()
 	lbl.font_size = 76
-	lbl.pixel_size = clampf(_cell_spacing * 0.0044, 0.0021, 0.0056)
+	lbl.pixel_size = clampf(_cell_spacing * 0.0044, 0.00045, 0.0056)
 	lbl.modulate = Color(1.0, 1.0, 1.0, 0.98)
 	lbl.outline_modulate = Color(0.04, 0.06, 0.11, 0.92)
 	lbl.outline_size = 16

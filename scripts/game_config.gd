@@ -24,7 +24,7 @@ const BOARD_SIZE_LABELS: Array[String] = [
 	"Large (6×6)",
 ]
 const MIN_CUSTOM_DOTS: int = 3
-const MAX_CUSTOM_DOTS: int = 10
+const MAX_CUSTOM_DOTS: int = 50
 const DEFAULT_CUSTOM_ROWS: int = 5
 const DEFAULT_CUSTOM_COLS: int = 5
 
