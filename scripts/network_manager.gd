@@ -10,7 +10,7 @@ signal room_error(message: String)
 signal status_changed(message: String)
 
 const SETTINGS_PATH := "user://network_settings.cfg"
-const DEFAULT_SERVER_URL := "ws://localhost:8080"
+const DEFAULT_SERVER_URL := "wss://connect-the-dots-zqni.onrender.com"
 const DEFAULT_PLAYER_NAME := "Player"
 
 var server_url: String = DEFAULT_SERVER_URL
