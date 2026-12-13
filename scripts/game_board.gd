@@ -146,39 +146,54 @@ func _build_guide_grooves(box_rows: int, box_cols: int) -> void:
 
 	var groove_thick: float = clampf(_cell_spacing * 0.032, 0.004, 0.034)
 	var h_mesh := BoxMesh.new()
-	h_mesh.size = Vector3(_cell_spacing - _dot_radius * 1.4, 0.012, groove_thick)
+	h_mesh.size = Vector3(maxf(0.005, _cell_spacing - _dot_radius * 1.4), 0.012, groove_thick)
 	var v_mesh := BoxMesh.new()
-	v_mesh.size = Vector3(groove_thick, 0.012, _cell_spacing - _dot_radius * 1.4)
+	v_mesh.size = Vector3(groove_thick, 0.012, maxf(0.005, _cell_spacing - _dot_radius * 1.4))
 
+	var h_mm := MultiMesh.new()
+	h_mm.transform_format = MultiMesh.TRANSFORM_3D
+	h_mm.mesh = h_mesh
+	h_mm.instance_count = _rows_dots * box_cols
+	var idx: int = 0
 	for r in range(_rows_dots):
 		for c in range(box_cols):
-			var mi := MeshInstance3D.new()
-			mi.mesh = h_mesh
-			mi.material_override = groove_mat
 			var pos: Vector3 = _edge_center(true, r, c)
 			pos.y = 0.008
-			mi.position = pos
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_dynamic_root.add_child(mi)
+			h_mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, pos))
+			idx += 1
+	var h_mmi := MultiMeshInstance3D.new()
+	h_mmi.multimesh = h_mm
+	h_mmi.material_override = groove_mat
+	h_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_dynamic_root.add_child(h_mmi)
 
+	var v_mm := MultiMesh.new()
+	v_mm.transform_format = MultiMesh.TRANSFORM_3D
+	v_mm.mesh = v_mesh
+	v_mm.instance_count = box_rows * _cols_dots
+	idx = 0
 	for r in range(box_rows):
 		for c in range(_cols_dots):
-			var mi := MeshInstance3D.new()
-			mi.mesh = v_mesh
-			mi.material_override = groove_mat
 			var pos: Vector3 = _edge_center(false, r, c)
 			pos.y = 0.008
-			mi.position = pos
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_dynamic_root.add_child(mi)
+			v_mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, pos))
+			idx += 1
+	var v_mmi := MultiMeshInstance3D.new()
+	v_mmi.multimesh = v_mm
+	v_mmi.material_override = groove_mat
+	v_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_dynamic_root.add_child(v_mmi)
 
 
 func _build_dots() -> void:
+	var total_dots: int = _rows_dots * _cols_dots
+	var high_density: bool = total_dots > 225
+
 	var sphere_mesh := SphereMesh.new()
 	sphere_mesh.radius = _dot_radius
 	sphere_mesh.height = _dot_radius * 2.0
-	sphere_mesh.radial_segments = 24
-	sphere_mesh.rings = 14
+	sphere_mesh.radial_segments = 10 if high_density else 24
+	sphere_mesh.rings = 6 if high_density else 14
 
 	var dot_mat := StandardMaterial3D.new()
 	dot_mat.albedo_color = Color(0.86, 0.90, 0.96, 1.0)
@@ -188,31 +203,44 @@ func _build_dots() -> void:
 	var socket_mesh := CylinderMesh.new()
 	socket_mesh.top_radius = _dot_radius * 1.24
 	socket_mesh.bottom_radius = _dot_radius * 1.34
-	socket_mesh.height = 0.036
-	socket_mesh.radial_segments = 20
+	socket_mesh.height = minf(0.036, _dot_radius * 0.5)
+	socket_mesh.radial_segments = 10 if high_density else 20
 
 	var socket_mat := StandardMaterial3D.new()
 	socket_mat.albedo_color = Color(0.11, 0.14, 0.20, 1.0)
 	socket_mat.metallic = 0.65
 	socket_mat.roughness = 0.35
 
+	var dot_mm := MultiMesh.new()
+	dot_mm.transform_format = MultiMesh.TRANSFORM_3D
+	dot_mm.mesh = sphere_mesh
+	dot_mm.instance_count = total_dots
+
+	var sock_mm := MultiMesh.new()
+	sock_mm.transform_format = MultiMesh.TRANSFORM_3D
+	sock_mm.mesh = socket_mesh
+	sock_mm.instance_count = total_dots
+
+	var idx: int = 0
 	for r in range(_rows_dots):
 		for c in range(_cols_dots):
 			var base: Vector3 = _dot_world_pos(r, c)
-			var sock := MeshInstance3D.new()
-			sock.mesh = socket_mesh
-			sock.material_override = socket_mat
-			sock.position = Vector3(base.x, 0.018, base.z)
-			sock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			_dynamic_root.add_child(sock)
+			sock_mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, Vector3(base.x, socket_mesh.height * 0.5, base.z)))
+			dot_mm.set_instance_transform(idx, Transform3D(Basis.IDENTITY, Vector3(base.x, _dot_radius * 0.78, base.z)))
+			idx += 1
 
-			var dot := MeshInstance3D.new()
-			dot.mesh = sphere_mesh
-			dot.material_override = dot_mat
-			dot.position = Vector3(base.x, _dot_radius * 0.78, base.z)
-			_dynamic_root.add_child(dot)
+	var sock_mmi := MultiMeshInstance3D.new()
+	sock_mmi.multimesh = sock_mm
+	sock_mmi.material_override = socket_mat
+	sock_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_dynamic_root.add_child(sock_mmi)
 
-
+	var dot_mmi := MultiMeshInstance3D.new()
+	dot_mmi.multimesh = dot_mm
+	dot_mmi.material_override = dot_mat
+	dot_mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if high_density else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	_dynamic_root.add_child(dot_mmi)
+    
 func _build_edge_hitboxes(box_rows: int, box_cols: int) -> void:
 	var hit_len: float = _cell_spacing * 0.80
 	var hit_thick: float = _cell_spacing * 0.44

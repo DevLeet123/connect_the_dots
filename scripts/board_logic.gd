@@ -183,20 +183,22 @@ func choose_ai_move() -> Dictionary:
 	if not safe_moves.is_empty():
 		return safe_moves[rng.randi_range(0, safe_moves.size() - 1)]
 
-	# Priority 3: No safe edge exists — pick an edge that sacrifices the fewest chained squares
+# Priority 3: No safe edge exists — sample up to 60 edges on huge boards to stay instant
+	var candidates: Array[Dictionary] = unclaimed
+	if candidates.size() > 60:
+		candidates = unclaimed.duplicate()
+		candidates.shuffle()
+		candidates.resize(60)
 	var min_sacrifice: int = 999999
 	var best_sacrifice_moves: Array[Dictionary] = []
-	for edge in unclaimed:
+	for edge in candidates:
 		var sac: int = _simulate_chain_sacrifice(bool(edge["h"]), int(edge["r"]), int(edge["c"]))
 		if sac < min_sacrifice:
 			min_sacrifice = sac
 			best_sacrifice_moves = [edge]
 		elif sac == min_sacrifice:
 			best_sacrifice_moves.append(edge)
-
-	return best_sacrifice_moves[rng.randi_range(0, best_sacrifice_moves.size() - 1)]
-
-
+            
 func _simulate_chain_sacrifice(is_h: bool, row: int, col: int) -> int:
 	# Deep-copy h_edges and v_edges
 	var sim_h: Array = []
