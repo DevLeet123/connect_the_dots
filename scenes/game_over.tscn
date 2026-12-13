@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d0inbaaulq74d"]
+
+[ext_resource type="Script" uid="uid://c8a5sofawrfr8" path="res://scripts/game_over.gd" id="1_gameover"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1202279066]
+layer = 20
+script = ExtResource("1_gameover")

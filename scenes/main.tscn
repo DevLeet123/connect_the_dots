@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://deyefyiwoeg1w"]
+
+[ext_resource type="Script" uid="uid://weytm0ynbjvi" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://c37vhv5aknoor" path="res://scripts/game_board.gd" id="2_board"]
+[ext_resource type="Script" uid="uid://cd6fc3hjownis" path="res://scripts/audio_manager.gd" id="3_audio"]
+[ext_resource type="PackedScene" uid="uid://cjw2dnmp85ew0" path="res://scenes/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/setup_menu.tscn" id="5_setup"]
+[ext_resource type="PackedScene" uid="uid://d0inbaaulq74d" path="res://scenes/game_over.tscn" id="6_gameover"]
+
+[sub_resource type="Environment" id="Environment_studio"]
+background_mode = 1
+background_color = Color(0.067, 0.086, 0.125, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22, 0.27, 0.38, 1)
+ambient_light_energy = 0.48
+tonemap_mode = 4
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.075, 0.094, 0.135, 1)
+metallic = 0.1
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_deck"]
+size = Vector3(5.35, 0.24, 5.35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_deck"]
+albedo_color = Color(0.115, 0.145, 0.205, 1)
+metallic = 0.2
+roughness = 0.58
+
+[sub_resource type="BoxMesh" id="BoxMesh_trim"]
+size = Vector3(5.68, 0.16, 5.68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim"]
+albedo_color = Color(0.24, 0.3, 0.41, 1)
+metallic = 0.72
+roughness = 0.32
+
+[sub_resource type="BoxMesh" id="BoxMesh_plinth"]
+size = Vector3(4.95, 0.44, 4.95)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plinth"]
+albedo_color = Color(0.065, 0.082, 0.12, 1)
+metallic = 0.25
+roughness = 0.72
+
+[node name="Main" type="Node3D" unique_id=1042931962 groups=["pf_scene"]]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1789353895]
+environment = SubResource("Environment_studio")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1726983739]
+transform = Transform3D(1, 0, 0, 0, 0.087156, 0.996195, 0, -0.996195, 0.087156, 0, 11.386, 0.941)
+current = true
+fov = 40.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=898455976]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 4, 8, 5)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 0.95
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_blur = 1.6
+
+[node name="RimLight" type="DirectionalLight3D" parent="." unique_id=1565508227]
+transform = Transform3D(-0.866025, 0.321394, -0.383022, 0, 0.766044, 0.642788, 0.5, 0.55667, -0.663414, -5, 6, -4)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.42
+
+[node name="StudioFill" type="OmniLight3D" parent="." unique_id=2024258251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 1.8)
+light_color = Color(0.88, 0.93, 1, 1)
+light_energy = 0.38
+omni_range = 13.0
+
+[node name="StudioFloor" type="MeshInstance3D" parent="." unique_id=667299261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.66, 0)
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="BoardPedestal" type="Node3D" parent="." unique_id=17562571 groups=["pf_entity"]]
+
+[node name="TopDeck" type="MeshInstance3D" parent="BoardPedestal" unique_id=748402343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("BoxMesh_deck")
+surface_material_override/0 = SubResource("StandardMaterial3D_deck")
+
+[node name="BevelTrim" type="MeshInstance3D" parent="BoardPedestal" unique_id=97891431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("BoxMesh_trim")
+surface_material_override/0 = SubResource("StandardMaterial3D_trim")
+
+[node name="PlinthBase" type="MeshInstance3D" parent="BoardPedestal" unique_id=1168679303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+mesh = SubResource("BoxMesh_plinth")
+surface_material_override/0 = SubResource("StandardMaterial3D_plinth")
+
+[node name="GameBoard" type="Node3D" parent="." unique_id=1073298733 groups=["pf_entity"]]
+script = ExtResource("2_board")
+
+[node name="AudioManager" type="Node" parent="." unique_id=1400803233]
+script = ExtResource("3_audio")
+
+[node name="HUD" parent="." unique_id=1950326807 instance=ExtResource("4_hud")]
+
+[node name="SetupMenu" parent="." unique_id=1221414337 instance=ExtResource("5_setup")]
+
+[node name="GameOver" parent="." unique_id=963784590 instance=ExtResource("6_gameover")]

@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://c4nsmrclrrsqh"]
+
+[ext_resource type="FontFile" uid="uid://c24mrybdsipi1" path="res://assets/fonts/ChakraPetch-Regular.ttf" id="1_base"]
+[ext_resource type="FontFile" uid="uid://bps6noyasybah" path="res://assets/fonts/NotoSansSymbols2-Regular.ttf" id="2_sym"]
+[ext_resource type="FontFile" uid="uid://crbonkq44aptj" path="res://assets/fonts/NotoEmoji-Regular.ttf" id="3_emo"]
+
+[resource]
+fallbacks = Array[Font]([ExtResource("2_sym"), ExtResource("3_emo")])
+base_font = ExtResource("1_base")
